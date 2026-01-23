@@ -1,0 +1,43 @@
+# Core Dependencies
+qdrant-client==1.9.0  # Updated from 1.7.3 to fix input validation vulnerability
+langgraph==0.3.27  # Updated from 0.0.38 to fix dependency conflict with langchain
+langchain==0.3.27  # Updated from 0.1.9 to fix dependency conflict with langchain-community
+langchain-openai==0.3.27  # Updated from 0.0.5 to fix dependency conflict with langchain
+langchain-google-genai==2.0.10  # Google Gemini support
+langchain-community==0.3.27  # Updated from 0.0.20 to fix XXE, SSRF, and pickle deserialization vulnerabilities
+
+# UI
+streamlit==1.31.0
+plotly==5.18.0
+
+# Backend API (FastAPI)
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.18  # Updated from 0.0.9 to fix DoS vulnerability (CVE-2024-XXXX)
+websockets==13.1
+
+# ML & Embeddings
+transformers==4.48.0  # Updated from 4.37.2 to fix deserialization vulnerabilities
+torch==2.6.0  # Updated from 2.2.0 to fix weights_only RCE vulnerability
+torchaudio==2.6.0  # Updated to match torch version
+sentence-transformers==2.3.1
+open-clip-torch==2.24.0
+fastembed==0.3.6  # FastEmbed for multimodal embeddings
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.7.4  # Updated from 2.6.1 to fix dependency conflict with langchain
+numpy==1.26.3
+pillow==10.3.0  # Updated from 10.2.0 to fix buffer overflow vulnerability
+requests==2.32.3  # For Jina API calls
+scipy==1.11.4  # For Sinkhorn algorithm (optimal transport)
+
+# Audio Processing (for future whisper integration)
+openai-whisper==20250625  # Updated from 20231117 to fix dependency conflict with torch
+soundfile==0.12.1
+
+# Neo4j Graph Database
+neo4j==5.25.0  # Neo4j Python driver for knowledge graph storage
+
+# MinIO Object Storage
+minio==7.2.14  # MinIO Python SDK for evidence file storage

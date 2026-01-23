@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  /* Qdrant-inspired red/black/cosmic theme with astronaut aesthetics */
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --qdrant-red: #dc1e32;
+  --qdrant-dark-red: #a71828;
+  --qdrant-black: #0a0a0a;
+  --qdrant-gray: #1a1a1a;
+  --qdrant-light-gray: #2a2a2a;
+  --cosmic-purple: #a855f7;
+  --cosmic-pink: #ec4899;
+  --cosmic-blue: #3b82f6;
+  --space-dark: #0f0f1e;
+  --card-bg: rgba(26, 26, 26, 0.85);
+  --card-border: rgba(220, 30, 50, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Qdrant theme colors */
+  --color-primary: var(--qdrant-red);
+  --color-primary-dark: var(--qdrant-dark-red);
+  --color-surface: var(--qdrant-gray);
+  --color-surface-light: var(--qdrant-light-gray);
+  --color-accent: var(--cosmic-purple);
+  --color-accent-blue: var(--cosmic-blue);
+  --color-accent-pink: var(--cosmic-pink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: linear-gradient(135deg, var(--space-dark) 0%, var(--qdrant-black) 50%, #1a0a1a 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Cosmic background effect with stars */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 33% 80%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 15% 55%, rgba(236,72,153,0.3), transparent),
+    radial-gradient(1px 1px at 85% 85%, rgba(168,85,247,0.3), transparent);
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  opacity: 0.5;
+  z-index: -1;
+  animation: stars 200s linear infinite;
+}
+
+@keyframes stars {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* Ensure all inputs and selects have proper contrast */
+input, select, textarea {
+  color: #ededed !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9ca3af !important;
+}
