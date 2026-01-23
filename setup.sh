@@ -71,10 +71,3 @@ echo ""
 
 # Setup complete
 echo " Setup complete!"
-echo ""
-echo "To start PoliSpace, run:"
-echo " cd ui && streamlit run app.py"
-echo ""
-echo "Or use the run.sh script:"
-echo " ./run.sh"
-echo ""

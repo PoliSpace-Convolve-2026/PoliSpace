@@ -2,7 +2,6 @@
 
 PoliSpace is an AI-powered Multi-Agent System (MAS) that automates emergency response operations for police departments. Built for the Qdrant-sponsored Convolve 4.0 Hackathon.
 
-> ** For detailed technical documentation, see [TECHNICAL_OVERVIEW.md](TECHNICAL_OVERVIEW.md)**
 
 ## Core Summary
 
@@ -30,9 +29,8 @@ PoliSpace addresses three critical challenges in emergency dispatch:
 ## Quick Start
 
 ### Prerequisites
-- Python 3.9+
+- Python 3.9+ (Prefer 3.11)
 - Node.js 18+
-- Docker (for local Qdrant/Neo4j)
 
 ### 1. Clone & Install
 
@@ -72,11 +70,14 @@ NEO4J_PASSWORD=password
 ### 3. Start Services
 
 ```bash
-# Qdrant
+# Qdrant or Run Via Cloud
 docker run -p 6333:6333 qdrant/qdrant
 
-# Neo4j (optional)
+# Neo4j (Use docker or Install Locally)
 docker run -p 7474:7474 -p 7687:7687 -e NEO4J_AUTH=neo4j/password neo4j
+
+# Mini IO
+minio server ~/minio-data --console-address ":9001"
 ```
 
 ### 4. Seed Data
@@ -125,7 +126,7 @@ cd frontend && npm install && npm run dev
 - **Vector Search**: Find locations from vague descriptions ("near the coffee shop")
 - **Resource Visualization**: Real-time resource positions
 
-### Voice Agent (Gemini Live)
+### Voice Agent Gemini Live (Fragile for Hardware changes in our app, Fallback to chat version in case of errors)
 
 - **Real-time Voice**: Native audio integration with Gemini 2.5 Flash
 - **4-Layer Architecture**: Voice → Shadow Transcript → Trigger → Backend
@@ -184,22 +185,6 @@ PoliSpace/
 | **Embeddings** | Jina Embeddings v4 |
 | **LLMs** | OpenAI (GPT-4o), Google (Gemini, Gemma) |
 
-## Documentation
-
-- **[TECHNICAL_OVERVIEW.md](TECHNICAL_OVERVIEW.md)** - Detailed system documentation
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Component architecture
-- **[SECURITY.md](SECURITY.md)** - Security patches and considerations
-- **[frontend/README.md](frontend/README.md)** - Frontend setup
-- **[backend/README.md](backend/README.md)** - Backend API docs
-- **[data/README.md](data/README.md)** - Data seeding guide
-
-## Security
-
-All known security vulnerabilities have been patched. See [SECURITY.md](SECURITY.md) for details.
-
-## Contributing
-
-Contributions welcome! Please open an issue or PR.
 
 ## License
 

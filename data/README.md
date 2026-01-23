@@ -97,13 +97,6 @@ python data/seed_resources.py
    python data/seed_cases_efficient.py
    ```
 
-## Documentation
-
-For detailed information about the location embedding workflow, see:
-- [Location Embeddings Workflow Guide](../docs/LOCATION_EMBEDDINGS_WORKFLOW.md)
-- [Main README](../README.md)
-- [Neo4j Integration Guide](../NEO4J_GUIDE.md)
-
 ## Troubleshooting
 
 ### "Collection already exists"
